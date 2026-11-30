@@ -27,6 +27,10 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
+      # 脆弱性の報告があれば落とす。abandoned は報告だけで、落とさない
+      - name: Composer audit
+        run: composer audit --no-interaction --abandoned=report
+
       - name: PHPStan
         run: vendor/bin/phpstan analyse --no-progress
 
